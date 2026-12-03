@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CJ's Study/Quiz Hub — Medieval Europe Practice Test</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       Self-contained styling with zero external dependencies for GitHub Pages
+       and Google Sites iframe compatibility.
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent-primary: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+
+      --badge-crusades-bg: #fef3c7;
+      --badge-crusades-text: #92400e;
+      --badge-church-bg: #e0e7ff;
+      --badge-church-text: #3730a3;
+      --badge-plague-bg: #fae8ff;
+      --badge-plague-text: #86198f;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0b1120;
+        --bg-card: #131c31;
+        --bg-subtle: #1a253c;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border-light: #24324d;
+        --border-strong: #334155;
+
+        --accent-primary: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --accent-border: rgba(59, 130, 246, 0.35);
+
+        --correct-bg: rgba(16, 185, 129, 0.15);
+        --correct-border: #10b981;
+        --correct-text: #6ee7b7;
+
+        --wrong-bg: rgba(239, 68, 68, 0.15);
+        --wrong-border: #ef4444;
+        --wrong-text: #fca5a5;
+
+        --badge-crusades-bg: rgba(245, 158, 11, 0.18);
+        --badge-crusades-text: #fcd34d;
+        --badge-church-bg: rgba(99, 102, 241, 0.2);
+        --badge-church-text: #c7d2fe;
+        --badge-plague-bg: rgba(217, 70, 239, 0.18);
+        --badge-plague-text: #f5d0fe;
+
+        --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       HEADER & LAYOUT SHELL
+       ========================================================================== */
+    .topbar {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.9rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .course-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.75rem;
+      transition: transform 0.2s ease;
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        padding: 1.25rem;
+        border-radius: var(--radius-md);
+      }
+      .container {
+        margin-top: 1rem;
+      }
+    }
+
+    /* ==========================================================================
+       START SCREEN STYLES
+       ========================================================================== */
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .topics-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .topics-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 0.75rem;
+    }
+
+    .topic-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       TOPIC BADGES
+       ========================================================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-crusades {
+      background-color: var(--badge-crusades-bg);
+      color: var(--badge-crusades-text);
+    }
+
+    .badge-church {
+      background-color: var(--badge-church-bg);
+      color: var(--badge-church-text);
+    }
+
+    .badge-plague {
+      background-color: var(--badge-plague-bg);
+      color: var(--badge-plague-text);
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 0.85rem 1.4rem;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      min-height: 48px;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border-light);
+    }
+
+    /* ==========================================================================
+       QUIZ SCREEN STYLES
+       ========================================================================== */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .question-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .live-score {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--border-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #4f46e5);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .question-text {
+      margin: 0.65rem 0 0;
+      font-size: clamp(1.12rem, 2.4vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      min-height: 52px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Feedback states */
+    .option-btn.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-correct .option-letter {
+      background-color: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      border-left: 4px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      display: none;
+    }
+
+    .feedback-box.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.correct {
+      background-color: var(--correct-bg);
+      border-left-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .feedback-box.wrong {
+      background-color: var(--wrong-bg);
+      border-left-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-heading {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .feedback-detail {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .page-ref {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       RESULTS SCREEN STYLES
+       ========================================================================== */
+    .results-hero {
+      text-align: center;
+      padding: 0.5rem 0 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .grade-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .grade-letter {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .grade-pct {
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-top: 0.2rem;
+    }
+
+    .results-score-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 0.35rem;
+    }
+
+    .results-message {
+      color: var(--text-secondary);
+      margin: 0 auto;
+      max-width: 540px;
+      font-size: 0.96rem;
+    }
+
+    .review-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 0.9rem;
+    }
+
+    .missed-list {
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .missed-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--wrong-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .missed-q {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0.4rem 0 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .missed-row {
+      font-size: 0.88rem;
+      margin: 0.25rem 0;
+    }
+
+    .missed-yours {
+      color: var(--wrong-text);
+      font-weight: 600;
+    }
+
+    .missed-right {
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .missed-exp {
+      margin: 0.55rem 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .perfect-banner {
+      background-color: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      color: var(--correct-text);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 1.75rem;
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .results-actions .btn {
+      flex: 1 1 220px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">CJ</span>
+        <span>CJ's Study/Quiz Hub</span>
+      </div>
+      <span class="course-tag">High School World History &bull; Unit Review</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         SCREEN 1: START / OVERVIEW SCREEN
+         ====================================================================== -->
+    <section id="start-screen" class="card" aria-labelledby="quiz-main-title">
+      <span class="hero-eyebrow">Interactive Practice Assessment</span>
+      <h1 id="quiz-main-title">The Crusades, Church Power &amp; The Black Death</h1>
+      <p class="subtitle">
+        Test your mastery of key terms, events, and textbook concepts before exam day. Every attempt draws a freshly shuffled set of questions and randomized answer choices.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Question Bank</div>
+          <div class="stat-value">25 Questions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Test Length</div>
+          <div class="stat-value">12 Random / Quiz</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Format</div>
+          <div class="stat-value">Multiple Choice</div>
+        </div>
+      </div>
+
+      <div class="topics-panel">
+        <h2 class="topics-title">Study Guide Topics Covered (pp. 236–249)</h2>
+        <ul class="topic-list">
+          <li class="topic-item">
+            <span class="badge badge-crusades">The Crusades</span>
+            <span>Pope Urban II's call, Crusader motivations, Saladin, Crusader kingdoms, the Children's Crusade, and political/social effects (pp. 241–244).</span>
+          </li>
+          <li class="topic-item">
+            <span class="badge badge-church">Church Power &amp; Heresy</span>
+            <span>Lay investiture, papal interdict &amp; excommunication, heresy, and the Inquisition (pp. 236–239).</span>
+          </li>
+          <li class="topic-item">
+            <span class="badge badge-plague">The Black Death</span>
+            <span>Spread of the bubonic plague, European population loss, and anti-Semitic scapegoating (pp. 248–249).</span>
+          </li>
+        </ul>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary" type="button">
+        Start Quiz &rarr;
+      </button>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: ACTIVE QUIZ SCREEN
+         ====================================================================== -->
+    <section id="quiz-screen" class="card hidden" aria-live="polite">
+      <div class="quiz-meta">
+        <span id="question-counter" class="question-counter">Question 1 of 12</span>
+        <span id="live-score" class="live-score">Score: 0 / 0</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="progress-bar-container">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-header">
+        <span id="question-topic-badge" class="badge badge-crusades">The Crusades</span>
+        <h2 id="question-text" class="question-text">Question text loads here...</h2>
+      </div>
+
+      <div id="options-list" class="options-list" role="group" aria-label="Answer choices">
+        <!-- Option buttons injected dynamically -->
+      </div>
+
+      <div id="feedback-box" class="feedback-box" role="status">
+        <p id="feedback-heading" class="feedback-heading"></p>
+        <p id="feedback-detail" class="feedback-detail"></p>
+        <span id="feedback-page" class="page-ref"></span>
+      </div>
+
+      <div class="quiz-footer">
+        <button id="next-btn" class="btn btn-primary hidden" type="button">
+          Next Question &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: RESULTS & REVIEW SCREEN
+         ====================================================================== -->
+    <section id="results-screen" class="card hidden" aria-labelledby="results-heading">
+      <div class="results-hero">
+        <div class="grade-circle">
+          <span id="grade-letter" class="grade-letter">A</span>
+          <span id="grade-pct" class="grade-pct">100%</span>
+        </div>
+        <h2 id="results-heading" class="results-score-text">You scored 12 out of 12!</h2>
+        <p id="results-message" class="results-message">Outstanding work! You have mastered the study guide.</p>
+      </div>
+
+      <div id="review-container">
+        <!-- Missed questions or perfect score banner injected dynamically -->
+      </div>
+
+      <div class="results-actions">
+        <button id="retake-btn" class="btn btn-primary" type="button">
+          Take New Randomized Test
+        </button>
+        <button id="home-btn" class="btn btn-secondary" type="button">
+          Back to Study Overview
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * ==========================================================================
+     * QUESTION BANK (25 Distinct Multiple-Choice Questions)
+     * Strictly derived from the 17 study guide facts (pp. 236–249).
+     * Each item includes:
+     *   - id: unique identifier (1–25)
+     *   - topic: category label
+     *   - badgeClass: CSS class for topic pill
+     *   - question: prompt text
+     *   - options: array of 4 choices (index 0 is always the canonical correct answer
+     *              before runtime shuffling)
+     *   - explanation: study guide reinforcement
+     *   - pageRef: textbook page reference
+     * ==========================================================================
+     */
+    const QUESTION_POOL = [
+      // Fact 1 (p. 241)
+      {
+        id: 1,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "According to Pope Urban II, what was the main purpose of the Crusades?",
+        options: [
+          "To rally European warriors to free Jerusalem and the Holy Land from Muslim control",
+          "To establish new trade routes across the Atlantic Ocean to Asia",
+          "To unite the Eastern Orthodox and Roman Catholic churches under one emperor",
+          "To defend Western Europe from Viking invasions along the northern coast"
+        ],
+        explanation: "Pope Urban II saw the Crusades as a way to rally European warriors to free Jerusalem and the Holy Land from people whom Christians viewed as infidels or unbelievers, the Muslims.",
+        pageRef: "Textbook p. 241"
+      },
+      // Fact 2 (p. 241)
+      {
+        id: 2,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "What spiritual reward did Pope Urban II promise to Crusaders who died in the holy war?",
+        options: [
+          "Immediate forgiveness of their sins",
+          "Automatic appointment as bishops in the Holy Land",
+          "Exemption from all Church tithes for their descendants",
+          "A royal title and estate in Rome"
+        ],
+        explanation: "Pope Urban II promised all Christians who took up weapons and joined in the holy war that \"all who die... shall have immediate forgiveness of their sins.\"",
+        pageRef: "Textbook p. 241"
+      },
+      // Fact 3 (p. 241)
+      {
+        id: 3,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "Which three reasons motivated warriors from Western Europe to join the Crusades?",
+        options: [
+          "Religious fervor, adventure, and a chance to gain wealth",
+          "Fear of the Black Death, famine, and royal imprisonment",
+          "Desire to escape feudal taxes, learn Arabic, and map Asia",
+          "Orders from Saladin, promises of farmland in Germany, and papal threats"
+        ],
+        explanation: "Three main reasons Western European warriors joined the Crusades were religious fervor, adventure, and a chance to gain wealth.",
+        pageRef: "Textbook p. 241"
+      },
+      // Fact 4 (p. 241)
+      {
+        id: 4,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "Who made up the very first group of Crusaders?",
+        options: [
+          "French warriors",
+          "German monks",
+          "English archers",
+          "Italian merchants"
+        ],
+        explanation: "The first Crusaders were French warriors who answered Pope Urban II's call.",
+        pageRef: "Textbook p. 241"
+      },
+      // Fact 5 (p. 242)
+      {
+        id: 5,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "In which region of the world did the Crusades take place?",
+        options: [
+          "The Middle East",
+          "Northern Scandinavia",
+          "Sub-Saharan Africa",
+          "Eastern Siberia"
+        ],
+        explanation: "The Crusades were fought in the Middle East as European armies marched to capture Jerusalem and the surrounding Holy Land.",
+        pageRef: "Textbook p. 242 (Map)"
+      },
+      // Fact 6a (p. 242)
+      {
+        id: 6,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "What were \"Crusader kingdoms\"?",
+        options: [
+          "Conquered areas in the Holy Land divided up and ruled over by conquering Crusader leaders",
+          "Monasteries in France built specifically to train young knights",
+          "Independent city-states in Italy that funded papal armies",
+          "Fortresses along the Rhine River guarding against invasions"
+        ],
+        explanation: "Crusader kingdoms were conquered territories in the Middle East that were divided up and ruled over by conquering Crusader leaders.",
+        pageRef: "Textbook p. 242"
+      },
+      // Fact 6b (p. 242)
+      {
+        id: 7,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "Why were the Crusader kingdoms ultimately unsuccessful over time?",
+        options: [
+          "They depended completely on supplies from Europe and were eventually overthrown when Muslim forces struck back",
+          "They were abandoned after a volcanic eruption destroyed Jerusalem",
+          "The Pope ordered all Crusader leaders to surrender their lands to German princes",
+          "They ran out of soldiers after banning knights from owning weapons"
+        ],
+        explanation: "Crusader kingdoms were completely dependent on supplies from Europe and were eventually overthrown by Muslim forces when Muslims began to strike back.",
+        pageRef: "Textbook p. 242"
+      },
+      // Fact 7 (p. 242)
+      {
+        id: 8,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "Who was Saladin?",
+        options: [
+          "A Muslim leader who conquered the Christian Kingdom of Jerusalem in 1187",
+          "The French knight who led the First Crusade into Asia Minor",
+          "The Pope who launched the Children's Crusade in 1212",
+          "A Byzantine emperor who invented the Inquisition"
+        ],
+        explanation: "Saladin was the Muslim leader who successfully conquered the Christian Kingdom of Jerusalem in 1187.",
+        pageRef: "Textbook p. 242"
+      },
+      // Fact 8 (p. 243)
+      {
+        id: 9,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "According to the textbook, at least how many Crusades took place?",
+        options: [
+          "At least 4 Crusades",
+          "Exactly 2 Crusades",
+          "Only 1 Crusade",
+          "At least 12 Crusades"
+        ],
+        explanation: "According to the textbook, there were at least 4 major Crusades.",
+        pageRef: "Textbook p. 243"
+      },
+      // Fact 9a (p. 243)
+      {
+        id: 10,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "Where and when did the Children's Crusade begin, and how did the Pope respond when they reached Italy?",
+        options: [
+          "It began in Germany in 1212, and the Pope told the young people to go home",
+          "It began in England in 1095, and the Pope knighted every child in Rome",
+          "It began in Spain in 1187, and the Pope sent them straight to Jerusalem by land",
+          "It began in France in 1348, and the Pope placed them under interdict"
+        ],
+        explanation: "The Children's Crusade began in Germany in 1212; thousands marched down the Rhine and across the Alps to Italy, where the Pope told them to go home.",
+        pageRef: "Textbook p. 243"
+      },
+      // Fact 9b (p. 243)
+      {
+        id: 11,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "What tragically happened to the group of 20,000 French children who boarded ships during the Children's Crusade?",
+        options: [
+          "Their ships either sank during the passage or the children were sold into slavery in North Africa",
+          "They successfully captured Jerusalem and ruled it for fifty years",
+          "They settled peacefully on islands in the North Sea",
+          "They returned to Paris with massive treasures from the Middle East"
+        ],
+        explanation: "A group of 20,000 French children boarded ships bound for the Holy Land, only to either sink during the passage or be sold into slavery in North Africa.",
+        pageRef: "Textbook p. 243"
+      },
+      // Fact 10a (p. 244)
+      {
+        id: 12,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "What was a major political side effect of the Crusades inside Europe?",
+        options: [
+          "The concept of feudalism broke down and gave way to stronger nation states",
+          "All European kings gave up their thrones to local feudal lords",
+          "Direct democracy replaced monarchies across Western Europe",
+          "Europe was permanently conquered and governed by the Byzantine Empire"
+        ],
+        explanation: "Politically, the Crusades contributed to the breakdown of feudalism, which gradually gave way to centralized nation states.",
+        pageRef: "Textbook p. 244"
+      },
+      // Fact 10b (p. 244)
+      {
+        id: 13,
+        topic: "The Crusades",
+        badgeClass: "badge-crusades",
+        question: "What was a major social side effect of the Crusades on European society?",
+        options: [
+          "Widespread anti-Semitic hatred and violence against Jews in Europe",
+          "Complete religious toleration among all faiths across Europe",
+          "The abolition of serfdom and taxes throughout France and Germany",
+          "The end of all trade between Italian cities and the Mediterranean"
+        ],
+        explanation: "A major social side effect of the Crusades was widespread anti-Semitic hatred directed against Jews in Europe.",
+        pageRef: "Textbook p. 244"
+      },
+      // Fact 11 (pp. 236-237)
+      {
+        id: 14,
+        topic: "Church Power & Heresy",
+        badgeClass: "badge-church",
+        question: "What was the practice of \"lay investiture\"?",
+        options: [
+          "Secular rulers choosing nominees to church offices and giving them the symbols of their spiritual power",
+          "Priests charging fees to hear confessions from wealthy nobles",
+          "Kings paying taxes directly to the Pope in exchange for crowns",
+          "Monks electing the Holy Roman Emperor every ten years"
+        ],
+        explanation: "Lay investiture was the practice by which secular (non-church) rulers both chose nominees to church offices and gave them the symbols of power.",
+        pageRef: "Textbook pp. 236–237"
+      },
+      // Fact 12a (p. 237)
+      {
+        id: 15,
+        topic: "Church Power & Heresy",
+        badgeClass: "badge-church",
+        question: "How did the papal power of \"interdict\" work to help Popes stop lay investiture?",
+        options: [
+          "It forbade priests from giving the sacraments to people who would not comply with the Pope's wishes",
+          "It allowed the Pope to seize a king's castles and distribute them to peasants",
+          "It forced secular kings to serve as foot soldiers in the Crusades",
+          "It canceled all debts owed by merchants to royal treasuries"
+        ],
+        explanation: "Popes used the interdict to forbid priests from giving the sacraments to people in a ruler's lands until the ruler complied with papal wishes.",
+        pageRef: "Textbook p. 237"
+      },
+      // Fact 12b (p. 237)
+      {
+        id: 16,
+        topic: "Church Power & Heresy",
+        badgeClass: "badge-church",
+        question: "In addition to the interdict, what other spiritual weapon did Popes use against anyone considered heretical or defiant?",
+        options: [
+          "Excommunication, cutting the person off from the Church and its sacraments",
+          "Banishment to monasteries in Northern England",
+          "Confiscation of all family farmland by local knights",
+          "Forced exile to the Crusader kingdoms"
+        ],
+        explanation: "Alongside the interdict, Popes held the power to excommunicate anyone who was considered heretical or refused to obey Church authority.",
+        pageRef: "Textbook p. 237"
+      },
+      // Fact 13 (p. 239)
+      {
+        id: 17,
+        topic: "Church Power & Heresy",
+        badgeClass: "badge-church",
+        question: "What is \"heresy,\" and what were people who committed it called?",
+        options: [
+          "The denial of basic Church doctrines; those who committed it were called heretics",
+          "Refusing to fight in a Crusade; those who committed it were called infidels",
+          "Appointing bishops without royal approval; those who committed it were called laymen",
+          "Spreading plague rumors; those who committed it were called inquisitors"
+        ],
+        explanation: "Heresy is the denial of basic Church doctrines, and individuals who committed heresy were known as heretics.",
+        pageRef: "Textbook p. 239"
+      },
+      // Fact 14a (p. 239)
+      {
+        id: 18,
+        topic: "Church Power & Heresy",
+        badgeClass: "badge-church",
+        question: "What was the \"Inquisition\" (also known as the Holy Office)?",
+        options: [
+          "A Church court created to find and deal with heretics",
+          "A council of secular kings formed to limit the Pope's wealth",
+          "A hospital network founded by monks during the Black Death",
+          "A treaty dividing Jerusalem between Christians and Muslims"
+        ],
+        explanation: "The Church created a special court called the Inquisition, or Holy Office, specifically to identify and deal with heretics.",
+        pageRef: "Textbook p. 239"
+      },
+      // Fact 14b (p. 239)
+      {
+        id: 19,
+        topic: "Church Power & Heresy",
+        badgeClass: "badge-church",
+        question: "How did the Inquisition treat suspects who did not confess to heresy?",
+        options: [
+          "It used torture to extract confessions, and those who still did not confess but were considered guilty were put to death",
+          "It immediately released them with a formal apology from the Pope",
+          "It fined them a small silver coin and sent them home",
+          "It allowed them to preach freely as long as they paid royal taxes"
+        ],
+        explanation: "The Inquisition eventually used torture to extract confessions from suspects, and those who did not confess but were still considered guilty were put to death.",
+        pageRef: "Textbook p. 239"
+      },
+      // Fact 15a (p. 248)
+      {
+        id: 20,
+        topic: "The Black Death",
+        badgeClass: "badge-plague",
+        question: "What is another name for the \"Black Death\"?",
+        options: [
+          "The bubonic plague",
+          "The Great Schism",
+          "The Spanish Influenza",
+          "The Hundred Years' Famine"
+        ],
+        explanation: "Another name for the Black Death—the devastating epidemic that struck Europe in the 1300s—is the bubonic plague.",
+        pageRef: "Textbook p. 248"
+      },
+      // Fact 15b (p. 248)
+      {
+        id: 21,
+        topic: "The Black Death",
+        badgeClass: "badge-plague",
+        question: "How did the Black Death spread throughout Europe?",
+        options: [
+          "From fleas carried on rats that traveled from Asia to Europe",
+          "Through contaminated grain shipped from North America",
+          "By Crusaders returning directly from the First Crusade in 1099",
+          "Through polluted rainwater caused by volcanic ash"
+        ],
+        explanation: "The bubonic plague spread throughout Europe via fleas living on rats that arrived on trade routes from Asia to Europe.",
+        pageRef: "Textbook p. 248"
+      },
+      // Fact 16a (p. 249)
+      {
+        id: 22,
+        topic: "The Black Death",
+        badgeClass: "badge-plague",
+        question: "Approximately how many people in Europe died from the Black Death?",
+        options: [
+          "Approximately 75 million people",
+          "Approximately 2 million people",
+          "Approximately 500,000 people",
+          "Approximately 150 million people"
+        ],
+        explanation: "Approximately 75 million people died in Europe as a result of the Black Death.",
+        pageRef: "Textbook p. 249"
+      },
+      // Fact 16b (p. 249)
+      {
+        id: 23,
+        topic: "The Black Death",
+        badgeClass: "badge-plague",
+        question: "Roughly what fraction of Europe's total population was wiped out by the Black Death?",
+        options: [
+          "One-third of the total population",
+          "One-tenth of the total population",
+          "Three-quarters of the total population",
+          "Less than five percent of the population"
+        ],
+        explanation: "The ~75 million deaths represented roughly one-third of the entire population of Europe.",
+        pageRef: "Textbook p. 249"
+      },
+      // Fact 17a (p. 249)
+      {
+        id: 24,
+        topic: "The Black Death",
+        badgeClass: "badge-plague",
+        question: "What is the definition of \"anti-Semitism\"?",
+        options: [
+          "Hostility toward or discrimination against Jews",
+          "Opposition to secular kings appointing bishops",
+          "A medical treatment used against the bubonic plague",
+          "Loyalty to a feudal lord over a national monarch"
+        ],
+        explanation: "Anti-Semitism is hostility toward or discrimination against Jewish people.",
+        pageRef: "Textbook p. 249"
+      },
+      // Fact 17b (p. 249)
+      {
+        id: 25,
+        topic: "The Black Death",
+        badgeClass: "badge-plague",
+        question: "Because medieval Europeans did not know what caused the Black Death, what false accusation was sometimes made against Jews?",
+        options: [
+          "They were accused of poisoning the town wells",
+          "They were accused of leading Saladin's army into France",
+          "They were accused of inventing lay investiture",
+          "They were accused of sinking the ships of the Children's Crusade"
+        ],
+        explanation: "Because people did not understand the biological cause of the Black Death, Jews became scapegoats and were sometimes accused of poisoning town wells.",
+        pageRef: "Textbook p. 249"
+      }
+    ];
+
+    /**
+     * ==========================================================================
+     * QUIZ CONFIGURATION & RUNTIME STATE
+     * ==========================================================================
+     */
+    const QUESTIONS_PER_TEST = 12;
+
+    const state = {
+      sessionQuestions: [],
+      currentIndex: 0,
+      score: 0,
+      answeredCurrent: false,
+      missedQuestions: []
+    };
+
+    // DOM Element References
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const retakeBtn = document.getElementById("retake-btn");
+    const homeBtn = document.getElementById("home-btn");
+
+    const questionCounterEl = document.getElementById("question-counter");
+    const liveScoreEl = document.getElementById("live-score");
+    const progressBarContainer = document.getElementById("progress-bar-container");
+    const progressFillEl = document.getElementById("progress-fill");
+    const topicBadgeEl = document.getElementById("question-topic-badge");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsListEl = document.getElementById("options-list");
+
+    const feedbackBoxEl = document.getElementById("feedback-box");
+    const feedbackHeadingEl = document.getElementById("feedback-heading");
+    const feedbackDetailEl = document.getElementById("feedback-detail");
+    const feedbackPageEl = document.getElementById("feedback-page");
+
+    const gradeLetterEl = document.getElementById("grade-letter");
+    const gradePctEl = document.getElementById("grade-pct");
+    const resultsHeadingEl = document.getElementById("results-heading");
+    const resultsMessageEl = document.getElementById("results-message");
+    const reviewContainerEl = document.getElementById("review-container");
+
+    /**
+     * Fisher-Yates unbiased shuffle algorithm
+     * Returns a new shuffled shallow copy of the input array.
+     */
+    function shuffleArray(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Builds a fresh 12-question randomized quiz from the 25-question pool,
+     * shuffling both question order and the 4 options inside every question.
+     */
+    function buildSessionQuestions() {
+      const selected = shuffleArray(QUESTION_POOL).slice(0, QUESTIONS_PER_TEST);
+
+      return selected.map((item) => {
+        const correctText = item.options[0];
+        const shuffledOptions = shuffleArray(item.options);
+        const correctIndex = shuffledOptions.indexOf(correctText);
+
+        return {
+          ...item,
+          shuffledOptions,
+          correctIndex,
+          correctText
+        };
+      });
+    }
+
+    /**
+     * Switches visible screen section cleanly
+     */
+    function showScreen(screenEl) {
+      startScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      screenEl.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Initializes a new test session
+     */
+    function startQuiz() {
+      state.sessionQuestions = buildSessionQuestions();
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answeredCurrent = false;
+      state.missedQuestions = [];
+
+      showScreen(quizScreen);
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Renders the active question and its 4 randomized options
+     */
+    function renderCurrentQuestion() {
+      state.answeredCurrent = false;
+      const q = state.sessionQuestions[state.currentIndex];
+      const qNum = state.currentIndex + 1;
+
+      // Update progress bar & metadata
+      questionCounterEl.textContent = `Question ${qNum} of ${QUESTIONS_PER_TEST}`;
+      liveScoreEl.textContent = `Score: ${state.score} / ${state.currentIndex}`;
+      const pctComplete = (qNum / QUESTIONS_PER_TEST) * 100;
+      progressFillEl.style.width = `${pctComplete}%`;
+      progressBarContainer.setAttribute("aria-valuenow", String(qNum));
+
+      // Topic badge & question stem
+      topicBadgeEl.textContent = q.topic;
+      topicBadgeEl.className = `badge ${q.badgeClass}`;
+      questionTextEl.textContent = q.question;
+
+      // Reset feedback & Next button
+      feedbackBoxEl.className = "feedback-box";
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent =
+        qNum === QUESTIONS_PER_TEST ? "View Final Results →" : "Next Question →";
+
+      // Render option buttons
+      optionsListEl.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.shuffledOptions.forEach((optionText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.index = String(idx);
+
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "option-letter";
+        letterSpan.textContent = letters[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optionText;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => handleOptionSelect(idx));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    /**
+     * Evaluates the user's selected choice and displays immediate feedback
+     */
+    function handleOptionSelect(selectedIndex) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = state.sessionQuestions[state.currentIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      if (isCorrect) {
+        state.score += 1;
+      } else {
+        state.missedQuestions.push({
+          topic: q.topic,
+          badgeClass: q.badgeClass,
+          question: q.question,
+          yourAnswer: q.shuffledOptions[selectedIndex],
+          correctAnswer: q.correctText,
+          explanation: q.explanation,
+          pageRef: q.pageRef
+        });
+      }
+
+      // Update live score counter immediately
+      liveScoreEl.textContent = `Score: ${state.score} / ${state.currentIndex + 1}`;
+
+      // Highlight options
+      const allOptionBtns = optionsListEl.querySelectorAll(".option-btn");
+      allOptionBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.classList.add("is-correct");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("is-wrong");
+        } else {
+          btn.classList.add("is-dimmed");
+        }
+      });
+
+      // Populate and reveal feedback panel
+      feedbackBoxEl.className = `feedback-box visible ${isCorrect ? "correct" : "wrong"}`;
+      feedbackHeadingEl.textContent = isCorrect
+        ? "✓ Correct!"
+        : `✕ Incorrect — Correct answer: ${q.correctText}`;
+      feedbackDetailEl.textContent = q.explanation;
+      feedbackPageEl.textContent = q.pageRef;
+
+      // Show Next button
+      nextBtn.classList.remove("hidden");
+    }
+
+    /**
+     * Advances to the next question or transitions to the final summary screen
+     */
+    function handleNext() {
+      if (state.currentIndex + 1 < QUESTIONS_PER_TEST) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        renderResults();
+      }
+    }
+
+    /**
+     * Calculates grade tier and displays final summary + missed-question review
+     */
+    function renderResults() {
+      showScreen(resultsScreen);
+
+      const pct = Math.round((state.score / QUESTIONS_PER_TEST) * 100);
+      let letter = "F";
+      let message = "Keep reviewing the study guide notes and try another randomized set!";
+
+      if (pct >= 90) {
+        letter = "A";
+        message = "Outstanding mastery! You're well prepared for your history test.";
+      } else if (pct >= 80) {
+        letter = "B";
+        message = "Great job! Review the items you missed below to lock in a 100%.";
+      } else if (pct >= 70) {
+        letter = "C";
+        message = "Solid effort! Take a moment to review the missed concepts and test again.";
+      } else if (pct >= 60) {
+        letter = "D";
+        message = "You're getting there. Check the textbook page references below and try a fresh quiz.";
+      }
+
+      gradeLetterEl.textContent = letter;
+      gradePctEl.textContent = `${pct}%`;
+      resultsHeadingEl.textContent = `You scored ${state.score} out of ${QUESTIONS_PER_TEST}`;
+      resultsMessageEl.textContent = message;
+
+      reviewContainerEl.innerHTML = "";
+
+      if (state.missedQuestions.length === 0) {
+        const banner = document.createElement("div");
+        banner.className = "perfect-banner";
+        banner.textContent = "Perfect Score! You answered all 12 questions correctly without a single miss.";
+        reviewContainerEl.appendChild(banner);
+      } else {
+        const heading = document.createElement("h3");
+        heading.className = "review-section-title";
+        heading.textContent = `Review Missed Questions (${state.missedQuestions.length})`;
+        reviewContainerEl.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "missed-list";
+
+        state.missedQuestions.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "missed-card";
+
+          const badge = document.createElement("span");
+          badge.className = `badge ${item.badgeClass}`;
+          badge.textContent = item.topic;
+
+          const qEl = document.createElement("p");
+          qEl.className = "missed-q";
+          qEl.textContent = item.question;
+
+          const yoursEl = document.createElement("p");
+          yoursEl.className = "missed-row missed-yours";
+          yoursEl.textContent = `Your answer: ${item.yourAnswer}`;
+
+          const rightEl = document.createElement("p");
+          rightEl.className = "missed-row missed-right";
+          rightEl.textContent = `Correct answer: ${item.correctAnswer}`;
+
+          const expEl = document.createElement("p");
+          expEl.className = "missed-exp";
+          expEl.textContent = `${item.explanation} (${item.pageRef})`;
+
+          card.appendChild(badge);
+          card.appendChild(qEl);
+          card.appendChild(yoursEl);
+          card.appendChild(rightEl);
+          card.appendChild(expEl);
+          list.appendChild(card);
+        });
+
+        reviewContainerEl.appendChild(list);
+      }
+    }
+
+    // Event Listeners
+    startBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", handleNext);
+    retakeBtn.addEventListener("click", startQuiz);
+    homeBtn.addEventListener("click", () => showScreen(startScreen));
+  </script>
+</body>
+</html>
